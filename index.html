@@ -1,11 +1,29 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#090812"><link rel="manifest" href="./manifest.webmanifest"><title>VELORA — After Dark</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#090812;color:#fff;font-family:system-ui,-apple-system,sans-serif}.app{height:100dvh;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 35%,#51284d,#171126 55%,#080810)}header{position:absolute;top:env(safe-area-inset-top);left:0;right:0;padding:16px;display:flex;justify-content:space-between;align-items:center}.logo{font-weight:900;letter-spacing:.2em;color:#ff8bcf}.stats{display:flex;gap:7px}.stats span{background:#100d1dcc;border:1px solid #ffffff25;border-radius:10px;padding:7px;font-size:12px}.scene{position:absolute;inset:100px 0 110px;display:grid;place-items:center}.club{position:absolute;bottom:0;width:100%;height:42%;background:linear-gradient(165deg,transparent 0 15%,#171321 16%);clip-path:polygon(0 20%,50% 0,100% 20%,100% 100%,0 100%)}.beam{position:absolute;top:0;width:45%;height:90%;background:linear-gradient(180deg,#ff66c733,transparent);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)}.people{z-index:2;display:flex;align-items:end;gap:35px;margin-top:100px}.person{border:0;background:none;color:white;display:flex;flex-direction:column;align-items:center;gap:7px}.avatar{width:55px;height:85px;border-radius:25px 25px 12px 12px;background:linear-gradient(#d9a18f 0 22%,#a15e91 23%);box-shadow:0 0 30px #f86bc855}.person:nth-child(2) .avatar{background:linear-gradient(#d9a18f 0 22%,#514c91 23%)}.person:nth-child(3) .avatar{background:linear-gradient(#d9a18f 0 22%,#6a577b 23%)}.bottom{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 15px);left:14px;right:14px;display:grid;grid-template-columns:1fr 1fr;gap:9px}.bottom button,.choice{padding:14px;border:1px solid #c17ac655;border-radius:14px;background:#211832;color:white;font-weight:650}.bottom .primary{background:linear-gradient(135deg,#a84f9d,#6946a9);grid-column:span 2}.panel{position:absolute;z-index:5;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 100px);background:#171124f5;border:1px solid #c17ac655;border-radius:20px;padding:18px;box-shadow:0 20px 60px #0009}.panel h2{margin:0 0 6px}.panel p{color:#d8cadd;line-height:1.45}.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hidden{display:none}.muted{color:#c6b5d2;font-size:12px}
-</style></head><body><main class="app"><header><div class="logo">VELORA<small style="display:block;font-size:9px;letter-spacing:.35em">AFTER DARK</small></div><div class="stats"><span>⚡ <b id="energy">82</b></span><span>✦ <b id="charm">35</b></span><span>€ <b id="cash">120</b></span></div></header>
-<div class="scene"><div class="beam"></div><div class="club"></div><div class="people"><button class="person" data-person="Mia"><i class="avatar"></i>Mia</button><button class="person" data-person="Noah"><i class="avatar"></i>Noah</button><button class="person" data-person="Bar"><i class="avatar"></i>Bar</button></div></div>
-<section class="panel hidden" id="panel"><h2 id="title"></h2><p id="desc"></p><div class="choices" id="choices"></div></section>
-<div class="bottom"><button id="city">⌖ Stadt erkunden</button><button id="profile">☻ Profil</button><button class="primary" id="next">Weiter durch die Nacht ↗</button></div></main>
-<script>
-(()=>{const $=id=>document.getElementById(id);let s={energy:82,charm:35,cash:120,place:'Midnight Club'};try{s={...s,...JSON.parse(localStorage.getItem('velora-save')||'{}')}}catch{}function save(){localStorage.setItem('velora-save',JSON.stringify(s));for(let k of ['energy','charm','cash'])$(k).textContent=s[k]}function panel(t,d,opts){$('title').textContent=t;$('desc').textContent=d;$('choices').innerHTML='';opts.forEach(o=>{let b=document.createElement('button');b.className='choice';b.textContent=o[0];b.onclick=()=>{o[1]();save();$('panel').classList.add('hidden')};$('choices').append(b)});$('panel').classList.remove('hidden')}document.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>{let n=b.dataset.person;if(n==='Mia')panel('Mia · 27','Mia lächelt dir zu: „Hey, bist du öfter hier?“',[['Freundlich vorstellen',()=>s.charm+=5],['Drink spendieren · 18 €',()=>{if(s.cash>=18){s.cash-=18;s.charm+=9}else alert('Nicht genug Geld.')}]]);else if(n==='Noah')panel('Noah · 29','Noah kennt die besten Orte der Stadt.',[['Zusammen tanzen',()=>{s.energy=Math.max(0,s.energy-8);s.charm+=4}],['Über Musik reden',()=>s.charm+=3]]);else panel('Die Bar','Was darf es sein?',[['Mocktail · 12 €',()=>{if(s.cash>=12){s.cash-=12;s.energy=Math.min(100,s.energy+12)}else alert('Nicht genug Geld.')}],['Wasser · gratis',()=>s.energy=Math.min(100,s.energy+5)]])});$('city').onclick=()=>panel('Midnight District','Wähle deinen nächsten Ort.',[['Rooftop Lounge',()=>s.place='Rooftop Lounge'],['Apartment',()=>s.place='Apartment'],['Zurück zum Club',()=>s.place='Midnight Club']]);$('profile').onclick=()=>panel('Dein Profil','Level 1 · Dein Abend in VELORA. Fortschritt wird lokal auf diesem Gerät gespeichert.',[['Ausruhen · 25 €',()=>{if(s.cash>=25){s.cash-=25;s.energy=100}else alert('Nicht genug Geld.')}],['Schließen',()=>{}]]);$('next').onclick=()=>{s.energy=Math.max(0,s.energy-2);panel('Die Nacht geht weiter','Du bist unterwegs im '+s.place+'. Wen möchtest du treffen?', [['Mia',()=>s.charm+=1],['Noah',()=>s.charm+=1]])};save();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))})();
-</script></body></html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#090812"><meta name="description" content="VELORA 2.0 – Living World, eine lebendige 3D-Stadt mit autonomen KI-Bewohnern.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css"><title>VELORA 2.0 — Living World</title>
+</head>
+<body>
+<main id="game">
+ <canvas id="world" aria-label="3D-Spielwelt"></canvas>
+ <div class="vignette"></div>
+ <header class="hud">
+  <div class="brand">VELORA <small>2.0 · LIVING WORLD</small></div>
+  <div class="stats"><span>⚡ <b id="energy">86</b></span><span>✦ <b id="charisma">32</b></span><span>€ <b id="money">240</b></span></div>
+ </header>
+ <div class="location"><b id="place">MIDNIGHT DISTRICT</b><small id="clock">23:48 · FREITAG</small></div>
+ <div class="world-note" id="worldNote">Die Stadt lebt. Menschen haben eigene Routinen.</div>
+ <div class="crosshair">+</div>
+ <div class="npc-card hidden" id="npcCard"><div class="npc-kicker">KI-BEWOHNER · <span id="npcMood">GUT GELAUNT</span></div><h2 id="npcName">Mia</h2><p id="npcLine">Hey, wie läuft dein Abend?</p><div id="npcChoices" class="npc-choices"></div><button id="closeNpc" class="ghost">Schließen</button></div>
+ <div class="controls">
+  <div class="move-pad"><button id="forward" aria-label="Vorwärts">▲</button><div><button id="left" aria-label="Links">◀</button><button id="back" aria-label="Zurück">▼</button><button id="right" aria-label="Rechts">▶</button></div></div>
+  <div class="actions"><button id="interact" class="action-main">Sprechen</button><button id="places">Orte</button><button id="profile">Profil</button></div>
+ </div>
+ <div class="toast" id="toast"></div>
+ <div class="loading" id="loading"><div class="loader"></div><b>VELORA 2.0</b><span>Lebendige Stadt wird geladen …</span></div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body></html>
